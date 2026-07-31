@@ -1,0 +1,354 @@
+{
+  "dataset": {
+    "source_path": "data/moscow_flats_dataset.csv",
+    "raw_rows": 6983,
+    "basic_valid_rows": 6768,
+    "final_rows": 6401,
+    "train_rows": 5121,
+    "test_rows": 1280,
+    "regions": [
+      "ВАО",
+      "ЗАО",
+      "САО",
+      "СВАО",
+      "СЗАО",
+      "ЦАО",
+      "ЮАО",
+      "ЮВАО",
+      "ЮЗАО"
+    ],
+    "imputation_values": {
+      "living_area_ratio": 0.5736196319018404,
+      "construction_year": 2019.0,
+      "ceiling_height": 3.0
+    },
+    "outlier_bounds": {
+      "price": [
+        5590100.0,
+        441078702.19999987
+      ],
+      "total_area": [
+        18.9,
+        257.46399999999994
+      ],
+      "living_area": [
+        10.0,
+        156.09853680981587
+      ],
+      "min_to_metro": [
+        1.0,
+        28.0
+      ],
+      "ceiling_height": [
+        2.5,
+        4.5
+      ]
+    }
+  },
+  "model": {
+    "type": "manual_ridge_regression_gradient_descent",
+    "target": "price",
+    "feature_count": 24,
+    "feature_names": [
+      "min_to_metro",
+      "inv_min_to_metro",
+      "min_to_metro_squared",
+      "total_area",
+      "living_area",
+      "area_per_room",
+      "number_of_rooms",
+      "floor",
+      "number_of_floors",
+      "floor_ratio",
+      "construction_year",
+      "building_age",
+      "ceiling_height",
+      "is_new",
+      "is_apartments",
+      "region_ВАО",
+      "region_ЗАО",
+      "region_САО",
+      "region_СВАО",
+      "region_СЗАО",
+      "region_ЦАО",
+      "region_ЮАО",
+      "region_ЮВАО",
+      "region_ЮЗАО"
+    ],
+    "learning_rate": 0.05,
+    "alpha": 0.0001,
+    "epochs_run": 2600
+  },
+  "models": {
+    "simple": {
+      "name": "Ridge GD",
+      "type": "manual_ridge_regression_gradient_descent",
+      "role": "simple_interpretable_baseline",
+      "target": "price",
+      "feature_count": 24,
+      "learning_rate": 0.05,
+      "alpha": 0.0001,
+      "epochs_run": 2600
+    },
+    "complex": {
+      "name": "Random Forest",
+      "type": "sklearn_random_forest_regressor",
+      "role": "complex_nonlinear_model",
+      "target": "price",
+      "feature_count": 24,
+      "n_estimators": 300,
+      "max_depth": 22,
+      "min_samples_split": 4,
+      "min_samples_leaf": 2,
+      "max_features": 0.8,
+      "random_state": 42,
+      "oob_score": 0.8526682617181353
+    }
+  },
+  "best_model": "Random Forest",
+  "cv": {
+    "folds": 4,
+    "best_mean_rmse": 31878026.303056173,
+    "top_results": [
+      {
+        "learning_rate": 0.05,
+        "alpha": 0.0001,
+        "mean_rmse": 31878026.303056173,
+        "fold_rmse": [
+          29932851.778345723,
+          32312329.477788527,
+          33603843.78459748,
+          31663080.171492968
+        ]
+      },
+      {
+        "learning_rate": 0.05,
+        "alpha": 0.001,
+        "mean_rmse": 31881754.18333939,
+        "fold_rmse": [
+          29932205.266179793,
+          32325623.536960278,
+          33588739.8573957,
+          31680448.072821785
+        ]
+      },
+      {
+        "learning_rate": 0.03,
+        "alpha": 0.0001,
+        "mean_rmse": 31906601.866223708,
+        "fold_rmse": [
+          29944282.86722623,
+          32358202.893406607,
+          33595375.75788033,
+          31728545.94638166
+        ]
+      },
+      {
+        "learning_rate": 0.03,
+        "alpha": 0.001,
+        "mean_rmse": 31915642.02432019,
+        "fold_rmse": [
+          29948961.041216176,
+          32375025.07724881,
+          33591277.15506192,
+          31747304.82375385
+        ]
+      },
+      {
+        "learning_rate": 0.05,
+        "alpha": 0.01,
+        "mean_rmse": 32022076.09945474,
+        "fold_rmse": [
+          30027366.7002979,
+          32540582.73051789,
+          33601968.68823784,
+          31918386.27876532
+        ]
+      },
+      {
+        "learning_rate": 0.03,
+        "alpha": 0.01,
+        "mean_rmse": 32061267.91732565,
+        "fold_rmse": [
+          30054953.595798485,
+          32585141.353140842,
+          33636442.822823085,
+          31968533.897540193
+        ]
+      },
+      {
+        "learning_rate": 0.01,
+        "alpha": 0.0001,
+        "mean_rmse": 32315463.28357244,
+        "fold_rmse": [
+          30249908.791634906,
+          32847517.9879112,
+          33893117.412830584,
+          32271308.941913065
+        ]
+      },
+      {
+        "learning_rate": 0.01,
+        "alpha": 0.001,
+        "mean_rmse": 32325862.97056113,
+        "fold_rmse": [
+          30258866.540626254,
+          32861656.863888934,
+          33898342.57635217,
+          32284585.90137717
+        ]
+      }
+    ]
+  },
+  "metrics": {
+    "train": {
+      "rmse": 31733937.319222044,
+      "mae": 19053532.672064364,
+      "r2": 0.7467316390806686
+    },
+    "test": {
+      "rmse": 29349615.49713675,
+      "mae": 18079494.37578692,
+      "r2": 0.7505405731029487
+    },
+    "sklearn_reference": {
+      "rmse": 29352646.911403228,
+      "mae": 18081994.281349987,
+      "r2": 0.75048903894101
+    },
+    "by_model": {
+      "Ridge GD": {
+        "train": {
+          "rmse": 31733937.319222044,
+          "mae": 19053532.672064364,
+          "r2": 0.7467316390806686
+        },
+        "test": {
+          "rmse": 29349615.49713675,
+          "mae": 18079494.37578692,
+          "r2": 0.7505405731029487
+        }
+      },
+      "Random Forest": {
+        "train": {
+          "rmse": 11511559.526687609,
+          "mae": 5332702.648187809,
+          "r2": 0.966672606616946
+        },
+        "test": {
+          "rmse": 23201270.932802267,
+          "mae": 11377959.078677835,
+          "r2": 0.8441098627616932
+        }
+      }
+    }
+  },
+  "artifacts": {
+    "predictions": "outputs/predictions.csv",
+    "feature_effects": "outputs/feature_effects.csv",
+    "random_forest_importance": "outputs/random_forest_importance.csv",
+    "model_comparison": "outputs/model_comparison.csv",
+    "plots": {
+      "price_vs_metro": "outputs/plots/price_vs_metro.png",
+      "region_prices": "outputs/plots/region_prices.png",
+      "residuals": "outputs/plots/residuals.png",
+      "loss_curve": "outputs/plots/loss_curve.png",
+      "model_comparison": "outputs/plots/model_comparison.png",
+      "random_forest_importance": "outputs/plots/random_forest_importance.png"
+    }
+  },
+  "top_feature_effects": [
+    {
+      "feature": "total_area",
+      "effect_rub": 62710037.79783103,
+      "weight_scaled": 0.9944972185927533
+    },
+    {
+      "feature": "region_ЦАО",
+      "effect_rub": 39671276.19315087,
+      "weight_scaled": 0.6291333129044617
+    },
+    {
+      "feature": "number_of_rooms",
+      "effect_rub": -25797887.230636835,
+      "weight_scaled": -0.4091199431126034
+    },
+    {
+      "feature": "region_ЮЗАО",
+      "effect_rub": -11319619.761379374,
+      "weight_scaled": -0.17951401025321523
+    },
+    {
+      "feature": "number_of_floors",
+      "effect_rub": -10361810.95393748,
+      "weight_scaled": -0.1643244452586052
+    },
+    {
+      "feature": "min_to_metro",
+      "effect_rub": 8660269.237172,
+      "weight_scaled": 0.1373402723244703
+    },
+    {
+      "feature": "area_per_room",
+      "effect_rub": -8582678.352352494,
+      "weight_scaled": -0.13610978480044877
+    },
+    {
+      "feature": "region_СВАО",
+      "effect_rub": -8188746.879128673,
+      "weight_scaled": -0.12986255918562406
+    },
+    {
+      "feature": "is_apartments",
+      "effect_rub": -8120883.073239234,
+      "weight_scaled": -0.12878633010699161
+    },
+    {
+      "feature": "region_ЮВАО",
+      "effect_rub": -7133527.083770613,
+      "weight_scaled": -0.11312818637483457
+    }
+  ],
+  "top_random_forest_importance": [
+    {
+      "feature": "total_area",
+      "importance": 0.5297253458784843
+    },
+    {
+      "feature": "region_ЦАО",
+      "importance": 0.12642213352153017
+    },
+    {
+      "feature": "living_area",
+      "importance": 0.12067129002548015
+    },
+    {
+      "feature": "area_per_room",
+      "importance": 0.05013199095996865
+    },
+    {
+      "feature": "number_of_floors",
+      "importance": 0.03884030927354578
+    },
+    {
+      "feature": "construction_year",
+      "importance": 0.022769309651128947
+    },
+    {
+      "feature": "building_age",
+      "importance": 0.02214667778007872
+    },
+    {
+      "feature": "floor",
+      "importance": 0.02109151542153907
+    },
+    {
+      "feature": "floor_ratio",
+      "importance": 0.01796247894798467
+    },
+    {
+      "feature": "ceiling_height",
+      "importance": 0.01475729004300485
+    }
+  ]
+}
